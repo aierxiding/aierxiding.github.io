@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>艾尔西丁的个人页面 - 我的家乡</title>
+    <link rel="stylesheet" href="style.css"> <!-- 引入共用CSS -->
+</head>
+<body>
+    <!-- 顶部横幅（星空背景+名言） -->
+    <div class="top-banner">
+        <div class="quote">若世有神明，亦会胜他半子。</div>
+        <div class="author">——弈星</div>
+    </div>
+
+    <!-- 头像+ID区域 -->
+    <div class="profile-header">
+        <img src="./images/touxiangtu.jpg" alt="艾尔西丁头像" class="avatar">
+        <div class="profile-info">
+            <div class="name">艾尔西丁</div>
+            <div class="id">ID:2024210399</div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <div class="nav">
+        <button class="nav-btn inactive" onclick="window.location.href='index.html'">首页</button>
+        <button class="nav-btn inactive" onclick="window.location.href='intro.html'">个人简介</button>
+        <button class="nav-btn inactive" onclick="window.location.href='hobby.html'">兴趣爱好</button>
+        <button class="nav-btn inactive" onclick="window.location.href='project.html'">项目</button>
+        <button class="nav-btn active" onclick="window.location.href='hometown.html'">我的家乡</button>
+    </div>
+
+    <!-- 我的家乡内容（仅显示当前页面内容） -->
+    <div id="hometown" class="content-section active">
+        <div class="hometown-imgs">
+            <img src="./images/jiaxiang1.jpg" alt="莎车风景1">
+            <img src="./images/jiaxiang2.jpg" alt="莎车风景2">
+            <img src="./images/jiaxiang3.jpg" alt="莎车风景3">
+            <img src="./images/jiaxiang4.jpg" alt="莎车风景4">
+        </div>
+        <div class="hometown-desc">
+            <p>莎车县位于新疆维吾尔自治区西南部，是古丝绸之路南道的要冲，拥有3000多年历史，其名称源于汉代西域三十六国之一的莎车国，清光绪九年（1883年）正式设县沿用至今。莎车县的历史背景以莎车国为基础，历经叶尔羌汗国等政权，是东西方文明交融的枢纽，并孕育了世界非物质文化遗产十二木卡姆。</p >
+            <p>莎车县是新疆喀什地区一颗璀璨的明珠，拥有3000多年的历史，曾是古丝绸之路的要冲。这里地处叶尔羌河冲积扇平原，昆仑山北麓，融合了沙漠、湿地与绿洲的独特景观。莎车老城景区（4A级）保留着浓郁的维吾尔风情，阿曼尼沙纪念陵、喀赞其历史文化街等景点诉说着多元文化交融的故事。作为"中国巴旦姆之乡"，莎车还以广袤的巴旦姆花海闻名。丝绸之路莎车国家湿地公园内黑颈鹤栖息，芦苇荡与沙丘相映成趣，展现着自然与人文的和谐共生。</p >
+        </div>
+    </div>
+
+    <!-- 页面跳转JS -->
+    <script>
+        const navBtns = document.querySelectorAll('.nav-btn');
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                navBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('inactive');
+                });
+                this.classList.remove('inactive');
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

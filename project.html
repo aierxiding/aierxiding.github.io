@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>艾尔西丁的个人页面 - 项目</title>
+    <link rel="stylesheet" href="style.css"> <!-- 引入共用CSS -->
+</head>
+<body>
+    <!-- 顶部横幅（星空背景+名言） -->
+    <div class="top-banner">
+        <div class="quote">若世有神明，亦会胜他半子。</div>
+        <div class="author">——弈星</div>
+    </div>
+
+    <!-- 头像+ID区域 -->
+    <div class="profile-header">
+        <img src="./images/touxiangtu.jpg" alt="艾尔西丁头像" class="avatar">
+        <div class="profile-info">
+            <div class="name">艾尔西丁</div>
+            <div class="id">ID:2024210399</div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <div class="nav">
+        <button class="nav-btn inactive" onclick="window.location.href='index.html'">首页</button>
+        <button class="nav-btn inactive" onclick="window.location.href='intro.html'">个人简介</button>
+        <button class="nav-btn inactive" onclick="window.location.href='hobby.html'">兴趣爱好</button>
+        <button class="nav-btn active" onclick="window.location.href='project.html'">项目</button>
+        <button class="nav-btn inactive" onclick="window.location.href='hometown.html'">我的家乡</button>
+    </div>
+
+    <!-- 项目内容（仅显示当前页面内容） -->
+    <div id="project" class="content-section active">
+        <div class="project-item">
+            <h3>1. 家庭网络搭建与优化实战</h3>
+            <ul>
+                <li>- 目标：设计落地家庭网络方案，解决WiFi干扰、NAS远程访问问题</li>
+                <li>- 行动：用draw.io绘制完整拓扑图，配置路由器192.168.3.0/24网段及端口转发，通过信道调整使5G WiFi速率提升35%</li>
+                <li>- 技术：路由器配置（TP-Link）、网络拓扑设计、WiFi测速优化</li>
+            </ul>
+        </div>
+        <div class="project-item">
+            <h3>2. 基于Wireshark的TCP/IP协议分析</h3>
+            <ul>
+                <li>- 目标：通过抓包验证DNS解析、TCP三次握手等协议逻辑</li>
+                <li>- 行动：抓取浏览器访问百度的数据包，标注源目IP/协议字段，输出含12张关键截图的分析报告</li>
+                <li>- 技术：Wireshark抓包、TCP/IP协议栈、HTTP请求分析</li>
+            </ul>
+        </div>
+        <div class="project-item">
+            <h3>3. Windows-Linux跨系统文件共享系统</h3>
+            <ul>
+                <li>- 目标：实现跨系统文件共享及精细化权限管控</li>
+                <li>- 行动：配置Windows文件共享权限，搭建Linux Samba服务，解决防火墙拦截、权限失效等3类典型问题</li>
+                <li>- 技术：Samba服务、Linux命令，Windows文件共享、局域网权限配置</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 页面跳转JS -->
+    <script>
+        const navBtns = document.querySelectorAll('.nav-btn');
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                navBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('inactive');
+                });
+                this.classList.remove('inactive');
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

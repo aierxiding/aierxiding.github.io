@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>艾尔西丁的个人页面 - 个人简介</title>
+    <link rel="stylesheet" href="style.css"> <!-- 引入共用CSS -->
+</head>
+<body>
+    <!-- 顶部横幅（星空背景+名言） -->
+    <div class="top-banner">
+        <div class="quote">若世有神明，亦会胜他半子。</div>
+        <div class="author">——弈星</div>
+    </div>
+
+    <!-- 头像+ID区域 -->
+    <div class="profile-header">
+        <img src="./images/touxiangtu.jpg" alt="艾尔西丁头像" class="avatar">
+        <div class="profile-info">
+            <div class="name">艾尔西丁</div>
+            <div class="id">ID:2024210399</div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <div class="nav">
+        <button class="nav-btn inactive" onclick="window.location.href='index.html'">首页</button>
+        <button class="nav-btn active" onclick="window.location.href='intro.html'">个人简介</button>
+        <button class="nav-btn inactive" onclick="window.location.href='hobby.html'">兴趣爱好</button>
+        <button class="nav-btn inactive" onclick="window.location.href='project.html'">项目</button>
+        <button class="nav-btn inactive" onclick="window.location.href='hometown.html'">我的家乡</button>
+    </div>
+
+    <!-- 个人简介内容（仅显示当前页面内容） -->
+    <div id="intro" class="content-section active">
+        <div class="intro-card">
+            <img src="./images/ercunzhao.jpg" alt="证件照">
+            <div class="intro-info">
+                <p>姓名：艾尔西丁·艾克拜尔</p >
+                <p>性格：开朗</p >
+                <p>专业：计算机网络技术</p >
+                <p>电话：17699187717</p >
+                <p>邮箱：3993417959@qq.com</p >
+                <p>民族：维吾尔族</p >
+                <p>性别：男</p >
+            </div>
+        </div>
+        <div class="edu-exp">
+            <h3>教育经历：</h3>
+            <p>阿克苏职业技术学院<br>
+            专业:计算机网络技术<br>
+            学历:大专 &nbsp;&nbsp;&nbsp;&nbsp;在校时间:2024.9-2027.7<br>
+            主修计算机网络基础、Linux系统管理、网络安全、数据库管理等核心课程，系统掌握了运维相关的基础和知识通过实践课程熟练掌握了服务器配置、网络监控、故障排查等运维技能，具备扎实的技术基础。</p >
+        </div>
+        <div class="self-eval">
+            <h3>自我评价：</h3>
+            <p>具备计算机网络技术专业背景，熟练运维相关基础知识，通过普通话水平测试和计算机一级考试，展现了良好的语言表达能力和计算机操作水平。在学习和实践中，注重细节处理，能够有效完成系统监控和故障排查任务，对新技术保持高度敏感，愿意不断学习新提升，以适应运维领域的技术发展。</p >
+        </div>
+    </div>
+
+    <!-- 页面跳转JS -->
+    <script>
+        const navBtns = document.querySelectorAll('.nav-btn');
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                navBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('inactive');
+                });
+                this.classList.remove('inactive');
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

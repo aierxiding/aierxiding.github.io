@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>艾尔西丁的个人简介</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部横幅（星空背景+名言） -->
+    <div class="top-banner">
+        <div class="quote">若世有神明，亦会胜他半子。</div>
+        <div class="author">——弈星</div>
+    </div>
+
+    <!-- 头像+ID区域 -->
+    <div class="profile-header">
+        <img src="./images/touxiangtu.jpg" alt="艾尔西丁头像" class="avatar">
+        <div class="profile-info">
+            <div class="name">艾尔西丁</div>
+            <div class="id">ID:2024210399</div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <div class="nav">
+        <button class="nav-btn active" onclick="window.location.href='index.html'">首页</button>
+        <button class="nav-btn inactive" onclick="window.location.href='intro.html'">个人简介</button>
+        <button class="nav-btn inactive" onclick="window.location.href='hobby.html'">兴趣爱好</button>
+        <button class="nav-btn inactive" onclick="window.location.href='project.html'">项目</button>
+        <button class="nav-btn inactive" onclick="window.location.href='hometown.html'">我的家乡</button>
+    </div>
+
+    <!-- 首页内容（仅显示当前页面内容） -->
+    <div id="home" class="content-section active">
+        <div class="home-desc" style="height: 500px;">
+            打游戏从不摆烂，听歌只选戳心的——毕竟赢了游戏爽，听对歌能治愈一整天。
+        </div>
+    </div>
+
+    <!-- 页面跳转JS（简化版，仅实现导航跳转） -->
+    <script>
+        // 导航按钮点击时自动跳转对应页面，无需隐藏/显示逻辑
+        const navBtns = document.querySelectorAll('.nav-btn');
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                navBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('inactive');
+                });
+                this.classList.remove('inactive');
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
